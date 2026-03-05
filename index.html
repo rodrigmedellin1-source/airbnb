@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Puerto Escondido — 14-17 Mayo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ocean: #0a7ea4;
+      --ocean-dark: #065f7c;
+      --sand: #f5ede0;
+      --coral: #e8634a;
+      --gold: #d4a847;
+      --text: #1e2a35;
+      --muted: #6b7f8e;
+      --white: #ffffff;
+      --card-shadow: 0 4px 24px rgba(10,126,164,0.10);
+      --radius: 16px;
+    }
+
+    body { font-family: 'Inter', sans-serif; background: #f0f6fa; color: var(--text); line-height: 1.6; }
+
+    /* HERO */
+    .hero {
+      position: relative; height: 520px;
+      background: linear-gradient(135deg, #0a4f6e 0%, #0a7ea4 45%, #1aa3d4 70%, #5dc8e8 100%);
+      overflow: hidden; display: flex; align-items: flex-end; padding: 0 40px 56px;
+    }
+    .hero::before {
+      content: ''; position: absolute; inset: 0;
+      background: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1600&q=80') center/cover no-repeat;
+      opacity: 0.35;
+    }
+    .hero-waves {
+      position: absolute; bottom: 0; left: 0; right: 0; height: 80px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80'%3E%3Cpath fill='%23f0f6fa' d='M0,64L48,56C96,48,192,32,288,32C384,32,480,48,576,53.3C672,59,768,53,864,48C960,43,1056,37,1152,40C1248,43,1344,53,1392,58.7L1440,64L1440,80L0,80Z'/%3E%3C/svg%3E") bottom/cover no-repeat;
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 1200px; }
+    .hero-eyebrow { font-weight: 600; font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.8); margin-bottom: 10px; }
+    .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(36px, 6vw, 72px); font-weight: 900; color: white; line-height: 1.1; text-shadow: 0 2px 20px rgba(0,0,0,0.3); }
+    .hero h1 span { color: #ffe080; }
+    .hero-meta { display: flex; gap: 24px; margin-top: 20px; flex-wrap: wrap; }
+    .hero-pill { background: rgba(255,255,255,0.18); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.3); color: white; padding: 8px 18px; border-radius: 100px; font-size: 14px; font-weight: 500; display: flex; align-items: center; gap: 7px; }
+
+    /* LAYOUT */
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+    .section-header { text-align: center; padding: 64px 0 40px; }
+    .section-header h2 { font-family: 'Playfair Display', serif; font-size: clamp(28px, 4vw, 40px); font-weight: 700; color: var(--text); margin-bottom: 12px; }
+    .section-header p { color: var(--muted); font-size: 16px; max-width: 600px; margin: 0 auto; }
+    .section-divider { width: 56px; height: 3px; background: linear-gradient(90deg, var(--ocean), var(--coral)); border-radius: 4px; margin: 16px auto 0; }
+
+    /* PRICE RANGE SUMMARY */
+    .price-summary {
+      background: white;
+      border-radius: var(--radius);
+      box-shadow: var(--card-shadow);
+      padding: 28px 32px;
+      margin-bottom: 40px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 24px;
+      align-items: center;
+    }
+    .summary-item { text-align: center; }
+    .summary-label { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; color: var(--muted); margin-bottom: 6px; }
+    .summary-value { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; }
+    .summary-value.green { color: #0f7a55; }
+    .summary-value.gold { color: var(--gold); }
+    .summary-value.coral { color: var(--coral); }
+    .summary-sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .summary-divider { width: 1px; background: #e0eef5; align-self: stretch; }
+
+    /* GRID */
+    .properties-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 28px; padding-bottom: 80px; }
+
+    /* CARD */
+    .card { background: white; border-radius: var(--radius); box-shadow: var(--card-shadow); overflow: hidden; transition: transform 0.25s ease, box-shadow 0.25s ease; display: flex; flex-direction: column; position: relative; }
+    .card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(10,126,164,0.18); }
+    .card-header { height: 8px; background: linear-gradient(90deg, var(--ocean), #1aa3d4); }
+    .card-header.gold { background: linear-gradient(90deg, var(--gold), #e8a020); }
+    .card-header.coral { background: linear-gradient(90deg, var(--coral), #f4845f); }
+    .card-header.teal { background: linear-gradient(90deg, #0f9c7e, #1dbfa3); }
+    .card-header.purple { background: linear-gradient(90deg, #7c3aed, #a855f7); }
+
+    .card-img-placeholder { width: 100%; height: 200px; display: flex; align-items: center; justify-content: center; font-size: 64px; }
+
+    /* FLOATING BADGE */
+    .floating-badge {
+      position: absolute;
+      top: 20px;
+      right: 16px;
+      padding: 6px 14px;
+      border-radius: 100px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      z-index: 2;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+    }
+    .badge-best { background: #0f7a55; color: white; }
+    .badge-value { background: #1aa3d4; color: white; }
+
+    .card-body { padding: 22px 24px; flex: 1; display: flex; flex-direction: column; }
+
+    .card-neighborhood { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ocean); margin-bottom: 8px; }
+    .card-neighborhood::before { content: ''; display: inline-block; width: 6px; height: 6px; background: var(--ocean); border-radius: 50%; }
+
+    .card-title { font-family: 'Playfair Display', serif; font-size: 19px; font-weight: 700; color: var(--text); margin-bottom: 10px; line-height: 1.3; }
+    .card-meta { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 12px; }
+    .meta-tag { display: flex; align-items: center; gap: 5px; font-size: 13px; color: var(--muted); font-weight: 500; }
+
+    .rating { display: flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 14px; }
+    .stars { color: var(--gold); letter-spacing: -1px; }
+    .review-count { color: var(--muted); font-weight: 400; }
+
+    .badge-warning { display: inline-flex; align-items: center; gap: 5px; background: #fff3e0; color: #b45309; border: 1px solid #fbbf24; border-radius: 100px; font-size: 11px; font-weight: 600; padding: 3px 10px; margin-bottom: 12px; }
+    .badge-ok { display: inline-flex; align-items: center; gap: 5px; background: #e6f9f2; color: #0f7a55; border: 1px solid #34d399; border-radius: 100px; font-size: 11px; font-weight: 600; padding: 3px 10px; margin-bottom: 12px; }
+
+    .amenities { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 20px; }
+    .amenity { display: flex; align-items: center; gap: 5px; background: #f0f8fc; border: 1px solid #d0eaf5; border-radius: 8px; padding: 4px 10px; font-size: 12px; color: var(--text); font-weight: 500; }
+    .amenity span { font-size: 14px; }
+
+    /* PRICE DISPLAY (static) */
+    .price-section { background: var(--sand); border-radius: 12px; padding: 18px 20px; margin-top: auto; }
+    .price-results { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .price-result-box { background: white; border-radius: 10px; padding: 12px 14px; text-align: center; }
+    .result-label { font-size: 11px; color: var(--muted); font-weight: 500; margin-bottom: 4px; }
+    .result-value { font-size: 20px; font-weight: 700; color: var(--ocean); }
+    .price-result-box.highlight .result-value { font-size: 24px; }
+    .result-value.price-green { color: #0f7a55; }
+    .result-value.price-amber { color: #d97706; }
+    .result-value.price-red { color: #dc2626; }
+    .result-suffix { font-size: 11px; color: var(--muted); }
+
+    .card-cta { display: block; text-align: center; background: var(--ocean); color: white; text-decoration: none; padding: 12px 20px; border-radius: 10px; font-size: 14px; font-weight: 600; transition: background 0.2s, transform 0.15s; }
+    .card-cta:hover { background: var(--ocean-dark); transform: scale(1.02); }
+
+    /* AREA */
+    .area-section { background: white; padding: 80px 0; }
+    .neighborhoods-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px; margin-top: 48px; }
+    .neighborhood-card { border-radius: var(--radius); overflow: hidden; box-shadow: var(--card-shadow); transition: transform 0.25s; }
+    .neighborhood-card:hover { transform: translateY(-4px); }
+    .neighborhood-img-placeholder { height: 180px; display: flex; align-items: center; justify-content: center; font-size: 56px; }
+    .neighborhood-body { padding: 20px; background: white; }
+    .neighborhood-body h3 { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; margin-bottom: 8px; color: var(--text); }
+    .neighborhood-body p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+    .neighborhood-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+    .ntag { font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 6px; background: #f0f8fc; color: var(--ocean); }
+
+    /* FOOD */
+    .food-section { background: linear-gradient(135deg, #0a4f6e 0%, #0a7ea4 100%); padding: 80px 0; color: white; }
+    .food-section .section-header h2 { color: white; }
+    .food-section .section-header p { color: rgba(255,255,255,0.75); }
+    .budget-tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 48px; margin-bottom: 48px; }
+    .budget-tier { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); backdrop-filter: blur(10px); border-radius: var(--radius); padding: 28px 24px; text-align: center; }
+    .budget-tier.featured { background: rgba(255,255,255,0.22); border-color: rgba(255,255,255,0.4); transform: scale(1.04); }
+    .budget-tier-icon { font-size: 40px; margin-bottom: 12px; }
+    .budget-tier-name { font-size: 13px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; opacity: 0.8; margin-bottom: 8px; }
+    .budget-tier-amount { font-family: 'Playfair Display', serif; font-size: 38px; font-weight: 700; color: #ffe080; line-height: 1; margin-bottom: 6px; }
+    .budget-tier-unit { font-size: 13px; opacity: 0.75; margin-bottom: 18px; }
+    .budget-tier-breakdown { font-size: 13px; line-height: 2; opacity: 0.85; text-align: left; }
+    .budget-tier-total { margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.2); font-size: 13px; opacity: 0.75; }
+    .budget-tier-total strong { color: #ffe080; font-size: 15px; }
+    .food-places h3 { font-family: 'Playfair Display', serif; font-size: 24px; color: white; margin-bottom: 24px; text-align: center; }
+    .places-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+    .place-card { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18); border-radius: 12px; padding: 18px 16px; }
+    .place-card-icon { font-size: 24px; margin-bottom: 8px; }
+    .place-card-name { font-weight: 700; font-size: 14px; margin-bottom: 4px; }
+    .place-card-desc { font-size: 12px; opacity: 0.75; line-height: 1.5; }
+    .place-card-price { font-size: 12px; color: #ffe080; margin-top: 8px; font-weight: 600; }
+
+    footer { background: var(--text); color: rgba(255,255,255,0.5); text-align: center; padding: 32px 24px; font-size: 13px; }
+    footer strong { color: white; }
+
+    @media (max-width: 600px) {
+      .hero { padding: 0 20px 48px; height: 420px; }
+      .properties-grid { grid-template-columns: 1fr; }
+      .budget-tier.featured { transform: none; }
+      .price-results { grid-template-columns: 1fr; }
+      .summary-divider { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-waves"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Viaje con amigos · Oaxaca, Mexico</p>
+    <h1>Puerto <span>Escondido</span></h1>
+    <div class="hero-meta">
+      <div class="hero-pill">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        14 – 17 de Mayo · 3 noches
+      </div>
+      <div class="hero-pill">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        4 personas
+      </div>
+      <div class="hero-pill">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        12 opciones de Airbnb
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROPERTIES -->
+<div style="background:#f0f6fa;">
+  <div class="container">
+    <div class="section-header">
+      <h2>Comparativa de Airbnbs</h2>
+      <p>Precios reales para Mayo 14–17 · 3 noches · 4 personas. El costo por persona ya incluye el total dividido entre cuatro.</p>
+      <div class="section-divider"></div>
+    </div>
+
+    <!-- PRICE SUMMARY BAR -->
+    <div class="price-summary">
+      <div class="summary-item">
+        <div class="summary-label">Mas economico / persona</div>
+        <div class="summary-value green">$4,294</div>
+        <div class="summary-sub">MXN · Villa Moderna</div>
+      </div>
+      <div class="summary-divider"></div>
+      <div class="summary-item">
+        <div class="summary-label">Promedio / persona</div>
+        <div class="summary-value gold">$6,480</div>
+        <div class="summary-sub">MXN · 12 opciones</div>
+      </div>
+      <div class="summary-divider"></div>
+      <div class="summary-item">
+        <div class="summary-label">Mas caro / persona</div>
+        <div class="summary-value coral">$8,628</div>
+        <div class="summary-sub">MXN · Casa Luwak</div>
+      </div>
+      <div class="summary-divider"></div>
+      <div class="summary-item">
+        <div class="summary-label">Rango del viaje</div>
+        <div class="summary-value" style="color:var(--ocean); font-size:22px;">$17k – $34k</div>
+        <div class="summary-sub">MXN · total por el hospedaje</div>
+      </div>
+    </div>
+
+    <div class="properties-grid">
+
+      <!-- 1. Villa Zicatela — $27,831 total / $6,958 pp -->
+      <div class="card">
+        <div class="card-header gold"></div>
+        <div class="card-img-placeholder" style="background:linear-gradient(135deg,#0a7ea4,#1aa3d4);">🏖️</div>
+        <div class="card-body">
+          <div class="card-neighborhood">Brisas de Zicatela</div>
+          <div class="card-title">Villa Zicatela</div>
+          <div class="card-meta">
+            <div class="meta-tag">🛏️ 6 recamaras</div>
+            <div class="meta-tag">👥 Hasta 6 huespedes</div>
+          </div>
+          <span class="badge-ok">✓ Cabe para 4</span>
+          <div class="amenities">
+            <div class="amenity"><span>🏊</span> Alberca privada</div>
+            <div class="amenity"><span>🏖️</span> Acceso a playa</div>
+            <div class="amenity"><span>🔒</span> Seguridad nocturna</div>
+            <div class="amenity"><span>🍳</span> Cocina</div>
+            <div class="amenity"><span>🏠</span> Villa privada</div>
+            <div class="amenity"><span>🛏️</span> 6 camas queen</div>
+          </div>
+          <div class="price-section">
+            <div class="price-results">
+              <div class="price-result-box">
+                <div class="result-label">Total 3 noches</div>
+                <div class="result-value price-amber">$27,831</div>
+                <div class="result-suffix">MXN</div>
+              </div>
+              <div class="price-result-box highlight">
+                <div class="result-label">Por persona</div>
+                <div class="result-value price-amber">$6,958</div>
+                <div class="result-suffix">MXN</div>
+              </div>
+            </div>
+            <a class="card-cta" href="https://www.airbnb.mx/rooms/1630522700216725489?check_in=2026-05-14&check_out=2026-05-17&adults=4" target="_blank">Ver en Airbnb →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Impresionante Casa Frente al Mar — $25,555 / $6,389 pp -->
+      <div class="card">
+        <div class="card-header coral"></div>
+        <div class="card-img-placeholder" style="background:linear-gradient(135deg,#1aa3d4,#5dc8e8);">🌊</div>
+        <div class="card-body">
+          <div class="card-neighborhood">Carrizalillo · Puerto Escondido</div>
+          <div class="card-title">Impresionante Casa Frente al Mar</div>
+          <div class="rating">
+            <span class="stars">★★★★★</span>
+            <span>4.97</span>
+            <span class="review-count">(63 resenas)</span>
+          </div>
+          <div class="card-meta">
+            <div class="meta-tag">🛏️ 3 recamaras</div>
+            <div class="meta-tag">👥 Hasta 3 huespedes</div>
+          </div>
+          <span class="badge-warning">⚠ Solo 3 personas max</span>
+          <div class="amenities">
+            <div class="amenity"><span>♾️</span> Alberca infinita</div>
+            <div class="amenity"><span>🌊</span> Frente al mar</div>
+            <div class="amenity"><span>🛁</span> Bano en suite</div>
+            <div class="amenity"><span>🌴</span> Palapa</div>
+            <div class="amenity"><span>🌅</span> Vista Carrizalillo</div>
+          </div>
+          <div class="price-section">
+            <div class="price-results">
+              <div class="price-result-box">
+                <div class="result-label">Total 3 noches</div>
+                <div class="result-value price-amber">$25,555</div>
+                <div class="result-suffix">MXN</div>
+              </div>
+              <div class="price-result-box highlight">
+                <div class="result-label">Por persona</div>
+                <div class="result-value price-amber">$6,389</div>
+                <div class="result-suffix">MXN</div>
+              </div>
+            </div>
+            <a class="card-cta" href="https://www.airbnb.mx/rooms/7763025?check_in=2026-05-14&check_out=2026-05-17&adults=4" target="_blank">Ver en Airbnb →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Casa Cayu — $32,912 / $8,228 pp -->
+      <div class="card">
+        <div class="card-header teal"></div>
+        <div class="card-img-placeholder" style="background:linear-gradient(135deg,#0f9c7e,#1dbfa3);">🌺</div>
+        <div class="card-body">
+          <div class="card-neighborhood">Brisas de Zicatela</div>
+          <div class="card-title">Casa Cayu</div>
+          <div class="rating">
+            <span class="stars">★★★★★</span>
+            <span>5.0</span>
+            <span class="review-count">(53 resenas)</span>
+          </div>
+          <div class="card-meta">
+            <div class="meta-tag">👥 Hasta 3 huespedes</div>
+          </div>
+          <span class="badge-warning">⚠ Solo 3 personas max</span>
+          <div class="amenities">
+            <div class="amenity"><span>🌊</span> Cerca de playa</div>
+            <div class="amenity"><span>⭐</span> Rating perfecto</div>
+          </div>
+          <div class="price-section">
+            <div class="price-results">
+              <div class="price-result-box">
+                <div class="result-label">Total 3 noches</div>
+                <div class="result-value price-red">$32,912</div>
+                <div class="result-suffix">MXN</div>
+              </div>
+              <div class="price-result-box highlight">
+                <div class="result-label">Por persona</div>
+                <div class="result-value price-red">$8,228</div>
+                <div class="result-suffix">MXN</div>
+              </div>
+            </div>
+            <a class="card-cta" href="https://www.airbnb.mx/rooms/1196549041227488856?check_in=2026-05-14&check_out=2026-05-17&adults=4" target="_blank">Ver en Airbnb →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Hermosa Villa La Escondida — $28,336 / $7,084 pp -->
+      <div class="card">
+        <div class="card-header gold"></div>
+        <div class="card-img-placeholder" style="background:linear-gradient(135deg,#d4a847,#e8c070);">🌴</div>
+        <div class="card-body">
+          <div class="card-neighborhood">Zicatela · Puerto Escondido</div>
+          <div class="card-title">Hermosa Villa Frente al Mar — La Escondida</div>
+          <div class="rating">
+            <span class="stars">★★★★★</span>
+            <span>4.93</span>
+            <span class="review-count">(303 resenas)</span>
+          </div>
+          <div class="card-meta">
+            <div class="meta-tag">👥 Hasta 6 huespedes</div>
+          </div>
+          <span class="badge-ok">✓ Cabe para 4</span>
+          <div class="amenities">
+            <div class="amenity"><span>🏊</span> Alberca privada</div>
+            <div class="amenity"><span>🌊</span> Vista a Zicatela</div>
+            <div class="amenity"><span>🏠</span> Villa independiente</div>
+            <div class="amenity"><span>⭐</span> 303 resenas</div>
+          </div>
+          <div class="price-section">
+            <div class="price-results">
+              <div class="price-result-box">
+                <div class="result-label">Total 3 noches</div>
+                <div class="result-value price-amber">$28,336</div>
+                <div class="result-suffix">MXN</div>
+              </div>
+              <div class="price-result-box highlight">
+                <div class="result-label">Por persona</div>
+                <div class="result-value price-amber">$7,084</div>
+                <div class="result-suffix">MXN</div>
+              </div>
+            </div>
+            <a class="card-cta" href="https://www.airbnb.mx/rooms/33588446?check_in=2026-05-14&check_out=2026-05-17&adults=4" target="_blank">Ver en Airbnb →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. Villa Moderna — $17,177 / $4,294 pp — MEJOR PRECIO -->
+      <div class="card">
+        <div class="card-header purple"></div>
+        <div class="floating-badge badge-best">MEJOR PRECIO</div>
+        <div class="card-img-placeholder" style="background:linear-gradient(135deg,#7c3aed,#a855f7);">🏛️</div>
+        <div class="card-body">
+          <div class="card-neighborhood" style="color:#7c3aed;">Manzanillo · Carrizalillo</div>
+          <div class="card-title">Villa Moderna Frente al Mar con Terraza y Piscina</div>
+          <div class="rating">
+            <span class="stars">★★★★★</span>
+            <span>4.85</span>
+            <span class="review-count">(195 resenas)</span>
+          </div>
+          <div class="card-meta">
+            <div class="meta-tag">👥 Hasta 4 huespedes</div>
+          </div>
+          <span class="badge-ok">✓ Cabe para 4 justo</span>
+          <div class="amenities">
+            <div class="amenity"><span>🏊</span> Alberca privada</div>
+            <div class="amenity"><span>🏗️</span> Terraza privada</div>
+            <div class="amenity"><span>📰</span> Architectural Digest</div>
+            <div class="amenity"><span>🌊</span> Vista al Pacifico</div>
+            <div class="amenity"><span>🏖️</span> Cerca playas</div>
+          </div>
+          <div class="price-section">
+            <div class="price-results">
+              <div class="price-result-box">
+                <div class="result-label">Total 3 noches</div>
+                <div class="result-value price-green">$17,177</div>
+                <div class="result-suffix">MXN</div>
+              </div>
+              <div class="price-result-box highlight">
+                <div class="result-label">Por persona</div>
+                <div class="result-value price-green">$4,294</div>
+                <div class="result-suffix">MXN</div>
+              </div>
+            </div>
+            <a class="card-cta" href="https://www.airbnb.mx/rooms/39537822?check_in=2026-05-14&check_out=2026-05-17&adults=4" target="_blank">Ver en Airbnb →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. Zicatela Bonita — $24,798 / $6,200 pp -->
+      <div class="card">
+        <div class="card-header coral"></div>
+        <div class="card-img-placeholder" style="background:linear-gradient(135deg,#e8634a,#f4845f);">🌅</div>
+        <div class="card-body">
+          <div class="card-neighborhood">Brisas de Zicatela</div>
+          <div class="card-title">Zicatela Bonita</div>
+          <div class="rating">
+            <span class="stars">★★★★</span>
+            <span>4.77</span>
+            <span class="review-count">(43 resenas)</span>
+          </div>
+          <div class="card-meta">
+            <div class="meta-tag">👥 Hasta 5 huespedes</div>
+          </div>
+          <span class="badge-ok">✓ Cabe para 4</span>
+          <div class="amenities">
+            <div class="amenity"><span>🌊</span> Frente al mar</div>
+            <div class="amenity"><span>🏊</span> Alberca</div>
+            <div class="amenity"><span>🏖️</span> Acceso directo a playa</div>
+            <div class="amenity"><span>🌅</span> Atardeceres epicos</div>
+            <div class="amenity"><span>🍳</span> Cocina</div>
+          </div>
+          <div class="price-section">
+            <div class="price-results">
+              <div class="price-result-box">
+                <div class="result-label">Total 3 noches</div>
+                <div class="result-value price-amber">$24,798</div>
+                <div class="result-suffix">MXN</div>
+              </div>
+              <div class="price-result-box highlight">
+                <div class="result-label">Por persona</div>
+                <div class="result-value price-amber">$6,200</div>
+                <div class="result-suffix">MXN</div>
+              </div>
+            </div>
+            <a class="card-cta" href="https://www.airbnb.mx/rooms/613083005701549546?check_in=2026-05-14&check_out=2026-05-17&adults=4" target="_blank">Ver en Airbnb →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7. Villa de Lujo — $18,774 / $4,694 pp — GRAN VALOR -->
+      <div class="card">
+        <div class="card-header gold"></div>
+        <div class="floating-badge badge-value">GRAN VALOR</div>
+        <div class="card-img-placeholder" style="background:linear-gradient(135deg,#d4a847,#c4853a);">💎</div>
+        <div class="card-body">
+          <div class="card-neighborhood">Puerto Escondido · Acantilado</div>
+          <div class="card-title">Villa de Lujo Frente al Mar con Piscina Privada</div>
+          <div class="rating">
+            <span class="stars">★★★★★</span>
+            <span>4.82</span>
+            <span class="review-count">(152 resenas)</span>
+          </div>
+          <div class="card-meta">
+            <div class="meta-tag">👥 Hasta 5 huespedes</div>
+          </div>
+          <span class="badge-ok">✓ Cabe para 4</span>
+          <div class="amenities">
+            <div class="amenity"><span>🏊</span> Alberca privada</div>
+            <div class="amenity"><span>🏊</span> 2 albercas compartidas</div>
+            <div class="amenity"><span>🌊</span> Vista acantilado</div>
+            <div class="amenity"><span>🌿</span> Jardin en azotea</div>
+            <div class="amenity"><span>🍳</span> Cocina completa</div>
+            <div class="amenity"><span>🛏️</span> Estilo boho</div>
+          </div>
+          <div class="price-section">
+            <div class="price-results">
+              <div class="price-result-box">
+                <div class="result-label">Total 3 noches</div>
+                <div class="result-value price-green">$18,774</div>
+                <div class="result-suffix">MXN</div>
+              </div>
+              <div class="price-result-box highlight">
+                <div class="result-label">Por persona</div>
+                <div class="result-value price-green">$4,694</div>
+                <div class="result-suffix">MXN</div>
+              </div>
+            </div>
+            <a class="card-cta" href="https://www.airbnb.mx/rooms/48702260?check_in=2026-05-14&check_out=2026-05-17&adults=4" target="_blank">Ver en Airbnb →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8. Arena Para Rascarse — $28,899 / $7,225 pp -->
+      <div class="card">
+        <div class="card-header teal"></div>
+        <div class="card-img-placeholder" style="background:linear-gradient(135deg,#0f9c7e,#5dc8e8);">🏄</div>
+        <div class="card-body">
+          <div class="card-neighborhood">Brisas de Zicatela</div>
+          <div class="card-title">Arena Para Rascarse</div>
+          <div class="rating">
+            <span class="stars">★★★★★</span>
+            <span>4.81</span>
+            <span class="review-count">(98 resenas)</span>
+          </div>
+          <div class="card-meta">
+            <div class="meta-tag">👥 Hasta 3 huespedes</div>
+          </div>
+          <span class="badge-warning">⚠ Solo 3 personas max</span>
+          <div class="amenities">
+            <div class="amenity"><span>🌊</span> Vista al oceano</div>
+            <div class="amenity"><span>🌬️</span> Brisa del mar</div>
+          </div>
+          <div class="price-section">
+            <div class="price-results">
+              <div class="price-result-box">
+                <div class="result-label">Total 3 noches</div>
+                <div class="result-value price-amber">$28,899</div>
+                <div class="result-suffix">MXN</div>
+              </div>
+              <div class="price-result-box highlight">
+                <div class="result-label">Por persona</div>
+                <div class="result-value price-amber">$7,225</div>
+                <div class="result-suffix">MXN</div>
+              </div>
+            </div>
+            <a class="card-cta" href="https://www.airbnb.mx/rooms/613101937148917992?check_in=2026-05-14&check_out=2026-05-17&adults=4" target="_blank">Ver en Airbnb →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 9. La Olita 2 — $29,339 / $7,335 pp -->
+      <div class="card">
+        <div class="card-header" style="background:linear-gradient(90deg,#0a7ea4,#d4a847);"></div>
+        <div class="card-img-placeholder" style="background:linear-gradient(135deg,#0a7ea4,#d4a847);">🛁</div>
+        <div class="card-body">
+          <div class="card-neighborhood">Puerto Escondido · Diseno</div>
+          <div class="card-title">La Olita 2</div>
+          <div class="rating">
+            <span class="stars">★★★★★</span>
+            <span>4.92</span>
+            <span class="review-count">(24 resenas)</span>
+          </div>
+          <div class="card-meta">
+            <div class="meta-tag">🛏️ 3 recamaras</div>
+            <div class="meta-tag">👥 Hasta 5 huespedes</div>
+          </div>
+          <span class="badge-ok">✓ Cabe para 4</span>
+          <div class="amenities">
+            <div class="amenity"><span>🛁</span> Bano privado c/cuarto</div>
+            <div class="amenity"><span>👗</span> Walk-in closets</div>
+            <div class="amenity"><span>❄️</span> Aire acondicionado</div>
+            <div class="amenity"><span>🫧</span> Jacuzzi</div>
+            <div class="amenity"><span>🎨</span> Diseno de autor</div>
+          </div>
+          <div class="price-section">
+            <div class="price-results">
+              <div class="price-result-box">
+                <div class="result-label">Total 3 noches</div>
+                <div class="result-value price-amber">$29,339</div>
+                <div class="result-suffix">MXN</div>
+              </div>
+              <div class="price-result-box highlight">
+                <div class="result-label">Por persona</div>
+                <div class="result-value price-amber">$7,335</div>
+                <div class="result-suffix">MXN</div>
+              </div>
+            </div>
+            <a class="card-cta" href="https://www.airbnb.mx/rooms/1294150344106165177?check_in=2026-05-14&check_out=2026-05-17&adults=4" target="_blank">Ver en Airbnb →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 10. Casa Pacha / Villa Luxury — $29,000 / $7,250 pp -->
+      <div class="card">
+        <div class="card-header" style="background:linear-gradient(90deg,#d4a847,#f7c948);"></div>
+        <div class="card-img-placeholder" style="background:linear-gradient(135deg,#d4a847,#b8963a);">👑</div>
+        <div class="card-body">
+          <div class="card-neighborhood">Brisas de Zicatela · Casa Pacha</div>
+          <div class="card-title">Villa Luxury con Vista al Mar — Casa Pacha</div>
+          <div class="rating">
+            <span class="stars">★★★★★</span>
+            <span>5.0</span>
+            <span class="review-count">(17 resenas)</span>
+          </div>
+          <div class="card-meta">
+            <div class="meta-tag">🛏️ 4 recamaras</div>
+            <div class="meta-tag">👥 Hasta 8 huespedes</div>
+          </div>
+          <span class="badge-ok">✓ Recamara individual c/u</span>
+          <div class="amenities">
+            <div class="amenity"><span>🏊</span> 2 albercas</div>
+            <div class="amenity"><span>🌊</span> Vista al mar todos cuartos</div>
+            <div class="amenity"><span>⭐</span> Rating 5.0 perfecto</div>
+            <div class="amenity"><span>🛏️</span> 4 recamaras / 4 banos</div>
+          </div>
+          <div class="price-section">
+            <div class="price-results">
+              <div class="price-result-box">
+                <div class="result-label">Total 3 noches</div>
+                <div class="result-value price-amber">$29,000</div>
+                <div class="result-suffix">MXN</div>
+              </div>
+              <div class="price-result-box highlight">
+                <div class="result-label">Por persona</div>
+                <div class="result-value price-amber">$7,250</div>
+                <div class="result-suffix">MXN</div>
+              </div>
+            </div>
+            <a class="card-cta" href="https://www.airbnb.mx/rooms/1373942009018915667?check_in=2026-05-14&check_out=2026-05-17&adults=4" target="_blank">Ver en Airbnb →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 11. La Olita 3 — $30,800 / $7,700 pp -->
+      <div class="card">
+        <div class="card-header" style="background:linear-gradient(90deg,#1dbfa3,#0a7ea4);"></div>
+        <div class="card-img-placeholder" style="background:linear-gradient(135deg,#1dbfa3,#0a7ea4);">🛁</div>
+        <div class="card-body">
+          <div class="card-neighborhood">Puerto Escondido · Diseno</div>
+          <div class="card-title">La Olita 3</div>
+          <div class="rating">
+            <span class="stars">★★★★</span>
+            <span>4.71</span>
+            <span class="review-count">(14 resenas)</span>
+          </div>
+          <div class="card-meta">
+            <div class="meta-tag">🛏️ 3 recamaras</div>
+            <div class="meta-tag">👥 Hasta 5 huespedes</div>
+          </div>
+          <span class="badge-ok">✓ Cabe para 4</span>
+          <div class="amenities">
+            <div class="amenity"><span>🛁</span> Bano privado c/cuarto</div>
+            <div class="amenity"><span>👗</span> Walk-in closets</div>
+            <div class="amenity"><span>❄️</span> Aire acondicionado</div>
+            <div class="amenity"><span>🫧</span> Jacuzzi</div>
+            <div class="amenity"><span>🎨</span> Diseno de autor</div>
+          </div>
+          <div class="price-section">
+            <div class="price-results">
+              <div class="price-result-box">
+                <div class="result-label">Total 3 noches</div>
+                <div class="result-value price-red">$30,800</div>
+                <div class="result-suffix">MXN</div>
+              </div>
+              <div class="price-result-box highlight">
+                <div class="result-label">Por persona</div>
+                <div class="result-value price-red">$7,700</div>
+                <div class="result-suffix">MXN</div>
+              </div>
+            </div>
+            <a class="card-cta" href="https://www.airbnb.mx/rooms/1300083491070167742?check_in=2026-05-14&check_out=2026-05-17&adults=4" target="_blank">Ver en Airbnb →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 12. Casa Luwak — $34,513 / $8,628 pp -->
+      <div class="card">
+        <div class="card-header coral"></div>
+        <div class="card-img-placeholder" style="background:linear-gradient(135deg,#e8634a,#0a7ea4);">🌺</div>
+        <div class="card-body">
+          <div class="card-neighborhood">Puerto Escondido · 8 min a playa</div>
+          <div class="card-title">Escapate al Paraiso — Casa Luwak</div>
+          <div class="rating">
+            <span class="stars">★★★★★</span>
+            <span>4.9</span>
+            <span class="review-count">(29 resenas)</span>
+          </div>
+          <div class="card-meta">
+            <div class="meta-tag">👥 Hasta 5 huespedes</div>
+          </div>
+          <span class="badge-ok">✓ Cabe para 4</span>
+          <div class="amenities">
+            <div class="amenity"><span>🌅</span> Azotea con hamacas</div>
+            <div class="amenity"><span>🏊</span> 2 albercas + lounge</div>
+            <div class="amenity"><span>❄️</span> A/C en todos cuartos</div>
+            <div class="amenity"><span>🛰️</span> Starlink internet</div>
+            <div class="amenity"><span>🧹</span> Limpieza diaria</div>
+            <div class="amenity"><span>🚶</span> 8 min a playa virgen</div>
+          </div>
+          <div class="price-section">
+            <div class="price-results">
+              <div class="price-result-box">
+                <div class="result-label">Total 3 noches</div>
+                <div class="result-value price-red">$34,513</div>
+                <div class="result-suffix">MXN</div>
+              </div>
+              <div class="price-result-box highlight">
+                <div class="result-label">Por persona</div>
+                <div class="result-value price-red">$8,628</div>
+                <div class="result-suffix">MXN</div>
+              </div>
+            </div>
+            <a class="card-cta" href="https://www.airbnb.mx/rooms/1120214242257739351?check_in=2026-05-14&check_out=2026-05-17&adults=4" target="_blank">Ver en Airbnb →</a>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /grid -->
+  </div><!-- /container -->
+</div>
+
+<!-- AREA GUIDE -->
+<div class="area-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Conoce Puerto Escondido</h2>
+      <p>El Caribe del Pacifico: olas legendarias, atardeceres de otro mundo y comida increible.</p>
+      <div class="section-divider"></div>
+    </div>
+    <div class="neighborhoods-grid">
+      <div class="neighborhood-card">
+        <div class="neighborhood-img-placeholder" style="background:linear-gradient(135deg,#0a4f6e,#1aa3d4);">🏄</div>
+        <div class="neighborhood-body">
+          <h3>Zicatela / La Punta</h3>
+          <p>El epicentro del surf en Mexico. Olas de clase mundial, restaurantes en la playa, vida nocturna y el mejor ambiente.</p>
+          <div class="neighborhood-tags"><span class="ntag">Surf</span><span class="ntag">Vida nocturna</span><span class="ntag">Restaurantes</span></div>
+        </div>
+      </div>
+      <div class="neighborhood-card">
+        <div class="neighborhood-img-placeholder" style="background:linear-gradient(135deg,#0f9c7e,#1aa3d4);">🏖️</div>
+        <div class="neighborhood-body">
+          <h3>Carrizalillo</h3>
+          <p>Cala escondida con agua tranquila color turquesa. Perfecta para nadar y snorkel. Rodeada de restaurantes con vistas espectaculares.</p>
+          <div class="neighborhood-tags"><span class="ntag">Nado</span><span class="ntag">Snorkel</span><span class="ntag">Tranquilo</span></div>
+        </div>
+      </div>
+      <div class="neighborhood-card">
+        <div class="neighborhood-img-placeholder" style="background:linear-gradient(135deg,#d4a847,#e8c070);">🐢</div>
+        <div class="neighborhood-body">
+          <h3>Manzanillo</h3>
+          <p>Playa tranquila y menos concurrida. Perfecta para relajarse. Sunsets magicos desde el acantilado.</p>
+          <div class="neighborhood-tags"><span class="ntag">Tranquilo</span><span class="ntag">Sunsets</span><span class="ntag">Local</span></div>
+        </div>
+      </div>
+      <div class="neighborhood-card">
+        <div class="neighborhood-img-placeholder" style="background:linear-gradient(135deg,#7c3aed,#a855f7);">🌺</div>
+        <div class="neighborhood-body">
+          <h3>Brisas de Zicatela</h3>
+          <p>Zona residencial con villas de lujo. Mas tranquila que La Punta pero a poca distancia. Muchas de las opciones de esta lista estan aqui.</p>
+          <div class="neighborhood-tags"><span class="ntag">Villas</span><span class="ntag">Tranquilo</span><span class="ntag">Lujo</span></div>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:48px; display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px;">
+      <div style="background:#f0f8fc;border-radius:12px;padding:20px;text-align:center;">
+        <div style="font-size:32px;margin-bottom:8px;">🌡️</div>
+        <div style="font-weight:700;font-size:15px;margin-bottom:4px;">Clima en Mayo</div>
+        <div style="font-size:13px;color:var(--muted);">28-33°C. Inicio de temporada de lluvias pero mayormente soleado. Aguas calidas.</div>
+      </div>
+      <div style="background:#f0f8fc;border-radius:12px;padding:20px;text-align:center;">
+        <div style="font-size:32px;margin-bottom:8px;">🚕</div>
+        <div style="font-weight:700;font-size:15px;margin-bottom:4px;">Como moverse</div>
+        <div style="font-size:13px;color:var(--muted);">Mototaxi o taxi entre playas. Muy barato. De $30-80 MXN por trayecto.</div>
+      </div>
+      <div style="background:#f0f8fc;border-radius:12px;padding:20px;text-align:center;">
+        <div style="font-size:32px;margin-bottom:8px;">💳</div>
+        <div style="font-weight:700;font-size:15px;margin-bottom:4px;">Efectivo o tarjeta</div>
+        <div style="font-size:13px;color:var(--muted);">Lleva efectivo para tacos y mercado. Restaurantes mas grandes aceptan tarjeta.</div>
+      </div>
+      <div style="background:#f0f8fc;border-radius:12px;padding:20px;text-align:center;">
+        <div style="font-size:32px;margin-bottom:8px;">🌊</div>
+        <div style="font-weight:700;font-size:15px;margin-bottom:4px;">El mar</div>
+        <div style="font-size:13px;color:var(--muted);">Zicatela tiene corrientes fuertes. Para nadar tranquilo: Carrizalillo o Manzanillo.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOD BUDGET -->
+<div class="food-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Presupuesto de Comida</h2>
+      <p>Puerto Escondido tiene opciones para todos los bolsillos — desde tacos de $40 hasta mariscos gourmet.</p>
+      <div class="section-divider" style="background:linear-gradient(90deg,#ffe080,#e8a020);"></div>
+    </div>
+    <div class="budget-tiers">
+      <div class="budget-tier">
+        <div class="budget-tier-icon">🌮</div>
+        <div class="budget-tier-name">Modo Ahorro</div>
+        <div class="budget-tier-amount">$500</div>
+        <div class="budget-tier-unit">por persona / por dia</div>
+        <div class="budget-tier-breakdown">
+          Desayuno mercado: $80<br/>Comida taqueria: $120<br/>Cena local: $200<br/>Agua / refrescos: $100
+        </div>
+        <div class="budget-tier-total">3 dias x 4 personas:<br/><strong>$6,000 MXN</strong></div>
+      </div>
+      <div class="budget-tier featured">
+        <div class="budget-tier-icon">🦞</div>
+        <div class="budget-tier-name">El Balance</div>
+        <div class="budget-tier-amount">$800</div>
+        <div class="budget-tier-unit">por persona / por dia</div>
+        <div class="budget-tier-breakdown">
+          Desayuno cafe: $150<br/>Comida mariscos: $250<br/>Cena restaurante: $300<br/>Drinks / snacks: $100
+        </div>
+        <div class="budget-tier-total">3 dias x 4 personas:<br/><strong>$9,600 MXN</strong></div>
+      </div>
+      <div class="budget-tier">
+        <div class="budget-tier-icon">🥂</div>
+        <div class="budget-tier-name">Modo Vacaciones</div>
+        <div class="budget-tier-amount">$1,300</div>
+        <div class="budget-tier-unit">por persona / por dia</div>
+        <div class="budget-tier-breakdown">
+          Brunch con vista: $250<br/>Restaurante gourmet: $400<br/>Cena + vino: $450<br/>Cocktails / extras: $200
+        </div>
+        <div class="budget-tier-total">3 dias x 4 personas:<br/><strong>$15,600 MXN</strong></div>
+      </div>
+    </div>
+    <div class="food-places" style="margin-top:48px;">
+      <h3>Donde comer en Puerto Escondido</h3>
+      <div class="places-grid">
+        <div class="place-card"><div class="place-card-icon">☕</div><div class="place-card-name">El Cafecito</div><div class="place-card-desc">Clasico de La Punta. Desayunos, bowls y cafe de altura. Vista al mar incluida.</div><div class="place-card-price">$120-200 MXN</div></div>
+        <div class="place-card"><div class="place-card-icon">🌮</div><div class="place-card-name">Mercado Benito Juarez</div><div class="place-card-desc">Comida local autentica. Tlayudas, caldos, memelas. El desayuno mas barato y rico.</div><div class="place-card-price">$60-100 MXN</div></div>
+        <div class="place-card"><div class="place-card-icon">🐟</div><div class="place-card-name">La Sirena Gorda</div><div class="place-card-desc">Ceviche y mariscos frescos directo del mar. En La Punta, ambiente bohemio.</div><div class="place-card-price">$180-300 MXN</div></div>
+        <div class="place-card"><div class="place-card-icon">🌊</div><div class="place-card-name">Restaurantes La Punta</div><div class="place-card-desc">Fila de restaurantes frente a la playa. Pescado fresco, cocktails y atardeceres.</div><div class="place-card-price">$200-400 MXN</div></div>
+        <div class="place-card"><div class="place-card-icon">🍹</div><div class="place-card-name">Bares de La Punta</div><div class="place-card-desc">Cocteles de mezcal y cerveza artesanal. Ambiente surfer. Las noches se ponen buenas.</div><div class="place-card-price">$80-150 MXN/copa</div></div>
+        <div class="place-card"><div class="place-card-icon">🥐</div><div class="place-card-name">Swell Coffee</div><div class="place-card-desc">Cafe de especialidad y pan artesanal. Perfecto para empezar el dia.</div><div class="place-card-price">$60-120 MXN</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>Creado para el viaje de <strong>Puerto Escondido 2026</strong> · 14–17 de Mayo · 4 personas</p>
+</footer>
+
+</body>
+</html>
